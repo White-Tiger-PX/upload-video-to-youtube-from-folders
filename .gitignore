@@ -1,0 +1,5 @@
+config.json
+/data/*
+!/data/client_secret.json
+!/data/token_channel.pickle
+/__pycache__/*
