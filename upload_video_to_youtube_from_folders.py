@@ -1,6 +1,7 @@
 import os
 import sys
 import json
+import logging
 import tkinter
 import asyncio
 import requests
@@ -26,7 +27,6 @@ config = load_json('config.json')
 sys.path.append(config['modules_dir'])
 
 
-from set_logger import set_logger
 from get_channel_credentials import get_channel_credentials
 from telegram_notification import send_message_to_thread
 
@@ -197,10 +197,28 @@ def main():
         root.mainloop()
 
 
-logger = set_logger(
-    log_folder=config["log_folder"],
-    program_name="upload_video_to_youtube",
-    default_topic='upload_video_to_youtube'
-)
+def set_logger(log_folder=None):
+    logger = logging.getLogger()
+    logger.setLevel(logging.INFO)
+    formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
+
+    if log_folder:  # Создание файла с логами только если указана папка
+        log_filename = datetime.now().strftime('%Y-%m-%d %H-%M-%S.log')
+        log_file_path = os.path.join(log_folder, log_filename)
+
+        os.makedirs(log_folder, exist_ok=True)
+
+        file_handler = logging.FileHandler(log_file_path, encoding='utf-8')
+        file_handler.setFormatter(formatter)
+        logger.addHandler(file_handler)
+
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
+    logger.addHandler(console_handler)
+
+    return logger
+
+
+logger = set_logger(log_folder=config["log_folder"])
 
 main()
