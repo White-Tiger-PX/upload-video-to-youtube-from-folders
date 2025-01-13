@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from win11toast import toast
 
 
-def load_json(file_path, default_type={}):
+def load_json(file_path, default_type):
     file_path = os.path.normpath(file_path)
 
     if os.path.exists(file_path):
@@ -23,7 +23,7 @@ def load_json(file_path, default_type={}):
     return default_type
 
 
-config = load_json('config.json')
+config = load_json('config.json', default_type={})
 sys.path.append(config['modules_dir'])
 
 
