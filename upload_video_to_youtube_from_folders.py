@@ -219,6 +219,7 @@ def set_logger(log_folder=None):
     return logger
 
 
-logger = set_logger(log_folder=config["log_folder"])
+if __name__ == "__main__":
+    logger = set_logger(log_folder=config["log_folder"])
 
-main()
+    main()
